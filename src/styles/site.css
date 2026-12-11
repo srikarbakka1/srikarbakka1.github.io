@@ -1,11 +1,17 @@
 :root {
-  background: #181614;
+  background-color: #101929;
+  background-image: radial-gradient(
+    650px circle at var(--glow-x, 70%) var(--glow-y, 0%),
+    rgb(55 108 223 / 16%),
+    transparent 76%
+  );
+  background-attachment: fixed;
   color: #f5efe6;
   font-family: system-ui, sans-serif;
   line-height: 1.65;
   --muted: #c2b8aa;
   --accent: #f1b88c;
-  --rule: #55483e;
+  --rule: #35445a;
 }
 
 * {
