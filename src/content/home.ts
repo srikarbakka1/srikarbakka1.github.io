@@ -1,8 +1,7 @@
 export const profile = {
   name: 'Srikar Bakka',
   role: 'Principal Product Manager, Agentic AI at ServiceNow',
-  intro:
-    'I take AI agents from prototype to production for enterprise IT teams. I started as a software engineer, and today I focus on how agents use tools, how we evaluate them, and what it takes to make them reliable in day-to-day work.',
+  intro: "I ship autonomous agents into enterprise production, and prove they're ready.",
   links: [
     {
       label: 'LinkedIn',
