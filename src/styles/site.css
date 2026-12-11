@@ -26,25 +26,24 @@ body {
 
 h1,
 h2,
-h3,
 p {
   margin: 0;
 }
 
-h1,
-h3 {
+h1 {
   font-family: Georgia, serif;
   font-weight: 400;
   line-height: 1.1;
 }
 
 h1 {
-  font-size: clamp(3rem, 7vw, 6rem);
-  letter-spacing: -0.055em;
+  margin-top: 0.65rem;
+  font-size: clamp(2.35rem, 4.7vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
-.role {
-  margin-top: 1.25rem;
+.name {
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -55,11 +54,11 @@ h1 {
 }
 
 .summary,
-.description,
-.organization {
+.about-copy {
   color: var(--muted);
 }
 
+.skills,
 .profile-links {
   display: flex;
   flex-wrap: wrap;
@@ -69,7 +68,20 @@ h1 {
   list-style: none;
 }
 
-.portfolio a {
+.skills {
+  gap: 0.5rem;
+}
+
+.skills li {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgb(255 180 133 / 22%);
+  border-radius: 999px;
+  background-color: rgb(255 180 133 / 6%);
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+
+.profile-links a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -84,8 +96,8 @@ h1 {
   text-decoration: none;
 }
 
-.portfolio a:hover,
-.portfolio a:focus-visible {
+.profile-links a:hover,
+.profile-links a:focus-visible {
   border-color: rgb(255 180 133 / 45%);
   background-color: rgb(255 180 133 / 17%);
   color: #ffd0b1;
@@ -96,9 +108,27 @@ h1 {
   outline-offset: 4px;
 }
 
-.entries {
+.about-copy {
   display: grid;
-  gap: 3rem;
+  gap: 1rem;
+  padding-top: 1.3rem;
+}
+
+.about-copy a {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.about-copy a:hover,
+.about-copy a:focus-visible {
+  color: #ffd0b1;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.about-copy strong {
+  color: #f7f0e8;
 }
 
 .focus-section {
@@ -143,22 +173,6 @@ h2 {
   font-weight: 650;
 }
 
-article {
-  padding-top: 1.3rem;
-}
-
-.organization {
-  margin-bottom: 0.4rem;
-  font-size: 0.875rem;
-}
-
-h3 {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-}
-
-.description {
-  margin-block: 0.65rem 0.85rem;
-}
 
 @media (min-width: 48rem) {
   .portfolio {
@@ -166,7 +180,7 @@ h3 {
     align-items: start;
   }
 
-  .entries {
+  .about {
     padding-top: 0.75rem;
   }
 }

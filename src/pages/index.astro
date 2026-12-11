@@ -1,14 +1,18 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { featuredWork, profile, writing } from '../content/home';
+import { Content as About } from '../content/about.md';
+import { profile } from '../content/home';
 ---
 
 <SiteLayout title={profile.name} description={profile.intro}>
   <main class="portfolio">
     <header class="intro focus-section">
-      <h1>{profile.name}</h1>
-      <p class="role">{profile.role}</p>
+      <p class="name">{profile.name}</p>
+      <h1>{profile.headline}</h1>
       <p class="summary">{profile.intro}</p>
+      <ul class="skills" role="list" aria-label="Skills">
+        {profile.skills.map((skill) => <li>{skill}</li>)}
+      </ul>
       <ul class="profile-links" role="list">
         {profile.links.map(({ label, href }) => (
           <li><a target="_blank" rel="noopener" href={href}>{label} <span aria-hidden="true">↗</span></a></li>
@@ -16,25 +20,11 @@ import { featuredWork, profile, writing } from '../content/home';
       </ul>
     </header>
 
-    <div class="entries">
-      <section class="focus-section" aria-labelledby="work-heading">
-        <h2 id="work-heading">Selected work</h2>
-        <article>
-          <p class="organization">{featuredWork.organization}</p>
-          <h3>{featuredWork.title}</h3>
-          <p class="description">{featuredWork.description}</p>
-          <a target="_blank" rel="noopener" href={featuredWork.link.href}>{featuredWork.link.label} <span aria-hidden="true">↗</span></a>
-        </article>
-      </section>
-
-      <section class="focus-section" aria-labelledby="writing-heading">
-        <h2 id="writing-heading">Writing</h2>
-        <article>
-          <h3>{writing.title}</h3>
-          <p class="description">{writing.description}</p>
-          <a target="_blank" rel="noopener" href={writing.link.href}>{writing.link.label} <span aria-hidden="true">↗</span></a>
-        </article>
-      </section>
-    </div>
+    <section class="about focus-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <div class="about-copy">
+        <About />
+      </div>
+    </section>
   </main>
 </SiteLayout>
