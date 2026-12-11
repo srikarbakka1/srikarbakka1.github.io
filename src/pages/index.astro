@@ -11,7 +11,7 @@ import { featuredWork, profile, writing } from '../content/home';
       <p class="summary">{profile.intro}</p>
       <ul class="profile-links" role="list">
         {profile.links.map(({ label, href }) => (
-          <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>
+          <li><a target="_blank" rel="noopener" href={href}>{label} <span aria-hidden="true">↗</span></a></li>
         ))}
       </ul>
     </header>
@@ -23,7 +23,7 @@ import { featuredWork, profile, writing } from '../content/home';
           <p class="organization">{featuredWork.organization}</p>
           <h3>{featuredWork.title}</h3>
           <p class="description">{featuredWork.description}</p>
-          <a href={featuredWork.link.href}>{featuredWork.link.label} <span aria-hidden="true">↗</span></a>
+          <a target="_blank" rel="noopener" href={featuredWork.link.href}>{featuredWork.link.label} <span aria-hidden="true">↗</span></a>
         </article>
       </section>
 
@@ -32,7 +32,7 @@ import { featuredWork, profile, writing } from '../content/home';
         <article>
           <h3>{writing.title}</h3>
           <p class="description">{writing.description}</p>
-          <a href={writing.link.href}>{writing.link.label} <span aria-hidden="true">↗</span></a>
+          <a target="_blank" rel="noopener" href={writing.link.href}>{writing.link.label} <span aria-hidden="true">↗</span></a>
         </article>
       </section>
     </div>
