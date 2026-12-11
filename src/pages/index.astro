@@ -5,7 +5,7 @@ import { featuredWork, profile, writing } from '../content/home';
 
 <SiteLayout title={profile.name} description={profile.intro}>
   <main class="portfolio">
-    <header class="intro">
+    <header class="intro focus-section">
       <h1>{profile.name}</h1>
       <p class="role">{profile.role}</p>
       <p class="summary">{profile.intro}</p>
@@ -17,7 +17,7 @@ import { featuredWork, profile, writing } from '../content/home';
     </header>
 
     <div class="entries">
-      <section aria-labelledby="work-heading">
+      <section class="focus-section" aria-labelledby="work-heading">
         <h2 id="work-heading">Selected work</h2>
         <article>
           <p class="organization">{featuredWork.organization}</p>
@@ -27,7 +27,7 @@ import { featuredWork, profile, writing } from '../content/home';
         </article>
       </section>
 
-      <section aria-labelledby="writing-heading">
+      <section class="focus-section" aria-labelledby="writing-heading">
         <h2 id="writing-heading">Writing</h2>
         <article>
           <h3>{writing.title}</h3>

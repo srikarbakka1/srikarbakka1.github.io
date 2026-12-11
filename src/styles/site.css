@@ -1,17 +1,11 @@
 :root {
-  background-color: #101929;
-  background-image: radial-gradient(
-    650px circle at var(--glow-x, 70%) var(--glow-y, 0%),
-    rgb(55 108 223 / 16%),
-    transparent 76%
-  );
-  background-attachment: fixed;
-  color: #f5efe6;
+  background-color: #1b1a1f;
+  color: #f7f0e8;
   font-family: system-ui, sans-serif;
   line-height: 1.65;
-  --muted: #c2b8aa;
-  --accent: #f1b88c;
-  --rule: #35445a;
+  --muted: #c5b9bd;
+  --accent: #ffb485;
+  --rule: #544650;
 }
 
 * {
@@ -75,16 +69,29 @@ h1 {
   list-style: none;
 }
 
-a {
+.portfolio a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgb(255 180 133 / 22%);
+  border-radius: 999px;
+  background-color: rgb(255 180 133 / 9%);
   color: var(--accent);
-  text-underline-offset: 0.2em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-a:hover {
-  color: #ffdbbf;
+.portfolio a:hover,
+.portfolio a:focus-visible {
+  border-color: rgb(255 180 133 / 45%);
+  background-color: rgb(255 180 133 / 17%);
+  color: #ffd0b1;
 }
 
-a:focus-visible {
+.portfolio a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -92,6 +99,40 @@ a:focus-visible {
 .entries {
   display: grid;
   gap: 3rem;
+}
+
+.focus-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.focus-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.85rem -1rem;
+  border: 1px solid rgb(255 180 133 / 23%);
+  border-radius: 0.85rem;
+  background: radial-gradient(ellipse at top left, rgb(255 180 133 / 13%), transparent 80%);
+  box-shadow: 0 0 1.5rem rgb(255 180 133 / 10%);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.focus-section:has(:focus-visible)::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .portfolio:not(:has(:focus-visible)) .focus-section:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .focus-section::before {
+    transition: opacity 160ms ease;
+  }
 }
 
 h2 {

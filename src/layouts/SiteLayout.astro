@@ -20,21 +20,5 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <slot />
-    <script>
-      const followPointer = window.matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-      const root = document.documentElement;
-
-      window.addEventListener('pointermove', (event) => {
-        if (!followPointer.matches || event.pointerType === 'touch') return;
-
-        root.style.setProperty('--glow-x', `${event.clientX}px`);
-        root.style.setProperty('--glow-y', `${event.clientY}px`);
-      }, { passive: true });
-
-      followPointer.addEventListener('change', () => {
-        root.style.removeProperty('--glow-x');
-        root.style.removeProperty('--glow-y');
-      });
-    </script>
   </body>
 </html>
