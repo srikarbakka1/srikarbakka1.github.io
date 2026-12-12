@@ -1,0 +1,26 @@
+---
+import Linkedin from '../assets/icons/linkedin.svg';
+import Vercel from '../assets/icons/vercel.svg';
+import Github from '../assets/icons/github.svg';
+import Goodreads from '../assets/icons/goodreads.svg';
+import { portfolioLinks } from '../content/home';
+
+const icons = { linkedin: Linkedin, vercel: Vercel, github: Github, goodreads: Goodreads };
+---
+
+<section class="focus-section" id="links" aria-labelledby="links-heading">
+  <h2 id="links-heading">Links</h2>
+  <ul class="profile-links portfolio-links" role="list">
+    {portfolioLinks.map(({ label, href, icon }) => {
+      const Icon = icons[icon];
+      return (
+        <li>
+          <a href={href} target="_blank" rel="noopener">
+            <Icon width={16} height={16} aria-hidden="true" focusable="false" />
+            {label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>

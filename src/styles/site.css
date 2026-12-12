@@ -17,11 +17,12 @@ body {
 }
 
 .portfolio {
+  --portfolio-inset: clamp(3rem, 10vw, 9rem);
   display: grid;
   gap: clamp(3rem, 9vw, 8rem);
   inline-size: min(100% - 3rem, 70rem);
   margin: 0 auto;
-  padding-block: clamp(3rem, 10vw, 9rem);
+  padding-block: var(--portfolio-inset);
 }
 
 h1,
@@ -251,4 +252,18 @@ h2 {
     grid-template-columns: minmax(6.5rem, 0.3fr) minmax(0, 1fr);
     gap: 1rem;
   }
+}
+
+@media (min-width: 48rem) and (min-height: 40rem) {
+  .intro {
+    position: sticky;
+    inset-block-start: var(--portfolio-inset);
+  }
+}
+
+.portfolio-links {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 1.3rem;
 }
