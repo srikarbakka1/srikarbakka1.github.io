@@ -267,8 +267,6 @@ h2 {
 }
 
 .portfolio-links {
-  flex-direction: column;
-  align-items: flex-start;
   gap: 0.65rem;
   margin-top: 1.3rem;
 }
