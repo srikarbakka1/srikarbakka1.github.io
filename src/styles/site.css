@@ -177,10 +177,15 @@ h2 {
   font-weight: 650;
 }
 
+.portfolio-sidebar,
 .portfolio-details {
   display: grid;
   gap: 3rem;
   min-inline-size: 0;
+}
+
+.portfolio-sidebar {
+  gap: 2rem;
 }
 
 .experience-list {
@@ -254,10 +259,10 @@ h2 {
   }
 }
 
-@media (min-width: 48rem) and (min-height: 40rem) {
-  .intro {
+@media (min-width: 48rem) and (min-height: 46rem) {
+  .portfolio-sidebar {
     position: sticky;
-    inset-block-start: var(--portfolio-inset);
+    inset-block-start: min(var(--portfolio-inset), 12vh);
   }
 }
 

@@ -8,17 +8,19 @@ import { profile } from '../content/home';
 
 <SiteLayout title={profile.name} description={profile.intro}>
   <main class="portfolio">
-    <header class="intro focus-section">
-      <p class="name">{profile.name}</p>
-      <h1>{profile.headline}</h1>
-      <p class="summary">{profile.intro}</p>
-      <ul class="skills" role="list" aria-label="Skills">
-        {profile.skills.map((skill) => <li>{skill}</li>)}
-      </ul>
-    </header>
+    <div class="portfolio-sidebar">
+      <header class="intro focus-section">
+        <p class="name">{profile.name}</p>
+        <h1>{profile.headline}</h1>
+        <p class="summary">{profile.intro}</p>
+        <ul class="skills" role="list" aria-label="Skills">
+          {profile.skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+      </header>
+      <PortfolioLinks />
+    </div>
 
     <div class="portfolio-details">
-      <PortfolioLinks />
       <section class="about focus-section" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
         <div class="about-copy">
