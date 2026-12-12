@@ -15,14 +15,10 @@ import { profile } from '../content/home';
       <ul class="skills" role="list" aria-label="Skills">
         {profile.skills.map((skill) => <li>{skill}</li>)}
       </ul>
-      <ul class="profile-links" role="list">
-        {profile.links.map(({ label, href }) => (
-          <li><a target="_blank" rel="noopener" href={href}>{label} <span aria-hidden="true">↗</span></a></li>
-        ))}
-      </ul>
     </header>
 
     <div class="portfolio-details">
+      <PortfolioLinks />
       <section class="about focus-section" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
         <div class="about-copy">
@@ -30,7 +26,6 @@ import { profile } from '../content/home';
         </div>
       </section>
       <Experience />
-      <PortfolioLinks />
     </div>
   </main>
 </SiteLayout>
