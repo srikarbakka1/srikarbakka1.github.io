@@ -114,14 +114,17 @@ h1 {
   padding-top: 1.3rem;
 }
 
-.about-copy a {
+.about-copy a,
+.experience a {
   color: var(--accent);
   font-weight: 650;
   text-decoration: none;
 }
 
 .about-copy a:hover,
-.about-copy a:focus-visible {
+.about-copy a:focus-visible,
+.experience a:hover,
+.experience a:focus-visible {
   color: #ffd0b1;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -173,6 +176,66 @@ h2 {
   font-weight: 650;
 }
 
+.portfolio-details {
+  display: grid;
+  gap: 3rem;
+  min-inline-size: 0;
+}
+
+.experience-list {
+  display: grid;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 1.3rem 0 0;
+  list-style: none;
+}
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.experience-dates,
+.experience-area p {
+  color: var(--muted);
+}
+
+.experience-dates {
+  font-size: 0.8125rem;
+}
+
+.experience h3,
+.experience h4 {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.experience h3 {
+  font-size: 1rem;
+}
+
+.experience h4 {
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+.experience-area {
+  margin-top: 0.65rem;
+}
+
+.experience-area + .experience-area {
+  margin-top: 1.25rem;
+}
+
+.experience-skills {
+  margin-top: 0.65rem;
+}
+
+.experience-skills li {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+}
 
 @media (min-width: 48rem) {
   .portfolio {
@@ -182,5 +245,10 @@ h2 {
 
   .about {
     padding-top: 0.75rem;
+  }
+
+  .experience-entry {
+    grid-template-columns: minmax(6.5rem, 0.3fr) minmax(0, 1fr);
+    gap: 1rem;
   }
 }

@@ -1,0 +1,38 @@
+---
+import { experience } from '../content/experience';
+---
+
+<section class="experience" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <ol class="experience-list" role="list">
+    {experience.map(({ dates, title, company, href, areas }) => (
+      <li class="experience-entry focus-section">
+        <p class="experience-dates">{dates}</p>
+        <div>
+          <h3>
+            <a href={href} target="_blank" rel="noopener">
+              {title} · {company} <span aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          {areas.map((area) => (
+            <div class="experience-area">
+              {area.title && (
+                <h4>
+                  {area.href ? (
+                    <a href={area.href} target="_blank" rel="noopener">
+                      {area.title} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : area.title}
+                </h4>
+              )}
+              <p>{area.description}</p>
+              <ul class="skills experience-skills" role="list" aria-label="Skills">
+                {area.skills.map((skill) => <li>{skill}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

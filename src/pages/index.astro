@@ -1,4 +1,5 @@
 ---
+import Experience from '../components/Experience.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { Content as About } from '../content/about.md';
 import { profile } from '../content/home';
@@ -20,11 +21,14 @@ import { profile } from '../content/home';
       </ul>
     </header>
 
-    <section class="about focus-section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
-      <div class="about-copy">
-        <About />
-      </div>
-    </section>
+    <div class="portfolio-details">
+      <section class="about focus-section" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <div class="about-copy">
+          <About />
+        </div>
+      </section>
+      <Experience />
+    </div>
   </main>
 </SiteLayout>
