@@ -6,13 +6,13 @@ import { Content as About } from '../content/about.md';
 import { profile } from '../content/home';
 ---
 
-<SiteLayout title={profile.name} description={profile.intro}>
+<SiteLayout title={profile.name} description={profile.headline}>
   <main class="portfolio">
     <div class="portfolio-sidebar">
       <header class="intro focus-section">
         <p class="name">{profile.name}</p>
+        <p class="hero-title">{profile.title}</p>
         <h1>{profile.headline}</h1>
-        <p class="summary">{profile.intro}</p>
         <ul class="skills" role="list" aria-label="Skills">
           {profile.skills.map((skill) => <li>{skill}</li>)}
         </ul>

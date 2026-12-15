@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Srikar Bakka',
-  headline: 'Product Leader building AI-powered enterprise experiences.',
-  intro: 'I turn emerging AI capabilities into practical products that solve complex enterprise problems.',
+  title: 'Principal PM, Agentic AI',
+  headline: "I ship autonomous agents into enterprise production, and prove they're ready.",
   skills: ['Enterprise AI', 'Agentic Workflows', 'Product Strategy'],
 };
 
@@ -12,8 +12,8 @@ export const portfolioLinks = [
     icon: 'linkedin',
   },
   {
-    label: 'Vercel app',
-    href: 'https://bull-bear-agent.vercel.app/',
+    label: 'Bull & Bear demo',
+    href: 'https://bull-bear-agent-sbakka1.vercel.app/',
     icon: 'vercel',
   },
   {
